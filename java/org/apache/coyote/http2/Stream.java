@@ -994,7 +994,7 @@ class Stream extends AbstractNonZeroStream implements HeaderEmitter {
      * In theory, the protection against duplicate calls is not required in this method (the code in StreamProcessor
      * should be sufficient) but it is implemented as precaution along with the WARN level logging.
      */
-    final void recycle() {
+    final void recycle(boolean reuseRequestAndResponse) {
         if (recycled) {
             log.warn(sm.getString("stream.recycle.duplicate", getConnectionId(), getIdAsString()));
             return;
@@ -1013,7 +1013,9 @@ class Stream extends AbstractNonZeroStream implements HeaderEmitter {
         coyoteRequest.setNote(Request.NOTE_BAD_REQUEST, null);
         coyoteRequest.recycle();
         coyoteResponse.recycle();
-        handler.getProtocol().pushRequestAndResponse(coyoteRequest);
+        if (reuseRequestAndResponse) {
+            handler.getProtocol().pushRequestAndResponse(coyoteRequest);
+        }
     }
 
 

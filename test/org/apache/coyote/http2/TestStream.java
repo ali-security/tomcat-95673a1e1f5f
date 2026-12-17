@@ -196,7 +196,7 @@ public class TestStream extends Http2TestBase {
             Assert.assertFalse(processor.isAsync());
             processor.recycle();
             original.replace();
-            original.recycle();
+            original.recycle(true);
 
             // Another connection can re-use the request from the protocol's shared pool.
             Http2UpgradeHandler otherConnection = new Http2UpgradeHandler(protocol, null, null, socket);
@@ -379,7 +379,7 @@ public class TestStream extends Http2TestBase {
         }
         processor.recycle();
         stream.replace();
-        stream.recycle();
+        stream.recycle(true);
     }
 
 
